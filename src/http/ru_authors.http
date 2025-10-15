@@ -1,0 +1,64 @@
+import dotenv from "dotenv";
+
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzYwNTQ3OTY3LCJleHAiOjE3NjA1NDg1Njd9.70vt_GPOn9O6sQIBlrT40_O1I9fxJPS3LypkvtzIccU
+@baseUrl = http://localhost:3000
+
+### ================== RUTAS SIN AUTENTICACIÓN ==================
+
+### Obtener todos los autores (SIN token)
+GET {{baseUrl}}/api/authors/public
+
+### Obtener autor por ID (SIN token)
+GET {{baseUrl}}/api/authors/public/1
+
+### Crear un nuevo autor (SIN token)
+POST {{baseUrl}}/api/authors/public
+Content-Type: application/json
+
+{
+  "name": "Juan Pérez",
+  "status": "activo"
+}
+
+### Actualizar un autor (SIN token)
+PATCH {{baseUrl}}/api/authors/public/1
+Content-Type: application/json
+
+{
+  "name": "Juan Pérez Actualizado"
+}
+
+### Eliminar un autor físicamente (SIN token)
+DELETE {{baseUrl}}/api/authors/public/1
+
+### ================== RUTAS CON AUTENTICACIÓN ==================
+
+### Obtener todos los autores (CON token)
+GET {{baseUrl}}/api/authors
+Authorization: Bearer {{token}}
+
+### Obtener autor por ID (CON token)
+GET {{baseUrl}}/api/authors/1
+Authorization: Bearer {{token}}
+
+### Crear un nuevo autor (CON token)
+POST {{baseUrl}}/api/authors
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "María García"
+}
+
+### Actualizar un autor (CON token)
+PATCH {{baseUrl}}/api/authors/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "María García Actualizada"
+}
+
+### Eliminar un autor físicamente (CON token)
+DELETE {{baseUrl}}/api/authors/1
+Authorization: Bearer {{token}}

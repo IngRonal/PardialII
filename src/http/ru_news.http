@@ -1,0 +1,79 @@
+import dotenv from "dotenv";
+
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzYwNTQ3Njk4LCJleHAiOjE3NjA1NDgyOTh9.hfyYDGI3C0fcFz7Y7eP600zAqDxPjut9hsyR1f6zCDY
+@baseUrl = http://localhost:3000
+
+### ================== RUTAS SIN AUTENTICACIÓN ==================
+
+### Obtener todas las noticias (SIN token)
+GET {{baseUrl}}/api/news/public
+
+### Obtener noticia por ID (SIN token)
+GET {{baseUrl}}/api/news/public/1
+
+### Crear una nueva noticia (SIN token)
+POST {{baseUrl}}/api/news/public
+Content-Type: application/json
+
+{
+  "abstract": "Noticia de prueba",
+  "contentNews": "Contenido de la noticia de prueba",
+  "authorId": 1,
+  "status": "activo"
+}
+
+### Actualizar una noticia (SIN token)
+PATCH {{baseUrl}}/api/news/public/1
+Content-Type: application/json
+
+{
+  "abstract": "Noticia de prueba actualizada",
+  "contentNews": "Contenido actualizado de la noticia",
+  "authorId": 1
+}
+
+### Eliminar una noticia físicamente (SIN token)
+DELETE {{baseUrl}}/api/news/public/1
+
+### Eliminar una noticia lógicamente (SIN token)
+DELETE {{baseUrl}}/api/news/public/2/logic
+
+### ================== RUTAS CON AUTENTICACIÓN ==================
+
+### Obtener todas las noticias (CON token)
+GET {{baseUrl}}/api/news
+Authorization: Bearer {{token}}
+
+### Obtener noticia por ID (CON token)
+GET {{baseUrl}}/api/news/1
+Authorization: Bearer {{token}}
+
+### Crear una nueva noticia (CON token)
+POST {{baseUrl}}/api/news
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "abstract": "Noticia de prueba con autenticación",
+  "contentNews": "Contenido de la noticia con autenticación",
+  "authorId": 1
+}
+
+### Actualizar una noticia (CON token)
+PATCH {{baseUrl}}/api/news/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "abstract": "Noticia actualizada con autenticación",
+  "contentNews": "Contenido actualizado de la noticia con autenticación",
+  "authorId": 1
+}
+
+### Eliminar una noticia físicamente (CON token)
+DELETE {{baseUrl}}/api/news/1
+Authorization: Bearer {{token}}
+
+### Eliminar una noticia lógicamente (CON token)
+DELETE {{baseUrl}}/api/news/1/logic
+Authorization: Bearer {{token}}
